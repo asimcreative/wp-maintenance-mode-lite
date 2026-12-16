@@ -33,6 +33,29 @@ final class Plugin {
 		self::$booted = true;
 
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
+
+		$settings = self::settings();
+
+		( new Gate( $settings ) )->register();
+	}
+
+	/**
+	 * Effective settings: stored values merged over defaults, then the
+	 * "wpmml_settings" filter.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function settings() {
+		$settings = Settings::from_storage( get_option( Settings::OPTION, array() ) );
+
+		/**
+		 * Filter the effective settings. Values are sanitized again afterwards.
+		 *
+		 * @param array<string, mixed> $settings Settings.
+		 */
+		$filtered = apply_filters( 'wpmml_settings', $settings );
+
+		return Settings::from_storage( is_array( $filtered ) ? $filtered : $settings );
 	}
 
 	/**
