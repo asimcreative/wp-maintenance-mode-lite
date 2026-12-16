@@ -1,0 +1,49 @@
+{
+    "name": "asimcreative/wp-maintenance-mode-lite",
+    "description": "Lightweight maintenance and coming-soon mode for WordPress: 503 with Retry-After, secret bypass link, capability bypass, custom page with countdown and no external assets.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/asimcreative/wp-maintenance-mode-lite",
+    "keywords": [
+        "wordpress",
+        "wordpress-plugin",
+        "maintenance-mode",
+        "coming-soon",
+        "under-construction",
+        "503"
+    ],
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimSaleem\\MaintenanceModeLite\\": "src/",
+            "AsimSaleem\\MaintenanceModeLite\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
