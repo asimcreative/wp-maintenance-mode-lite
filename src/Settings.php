@@ -20,12 +20,12 @@ final class Settings {
 
 	const OPTION = 'wpmml_settings';
 
-	const RETRY_MIN = 60;          // One minute.
-	const RETRY_MAX = 604800;      // One week.
+	const RETRY_MIN       = 60;          // One minute.
+	const RETRY_MAX       = 604800;      // One week.
 	const BYPASS_DAYS_MAX = 365;
-	const TEXT_MAX = 200;
-	const MESSAGE_MAX = 5000;
-	const EXCLUDED_MAX = 50;
+	const TEXT_MAX        = 200;
+	const MESSAGE_MAX     = 5000;
+	const EXCLUDED_MAX    = 50;
 
 	/**
 	 * Default values. Empty texts mean "use the translated default".
@@ -107,8 +107,8 @@ final class Settings {
 		$clean['page_title'] = self::plain_text( isset( $input['page_title'] ) ? $input['page_title'] : '', self::TEXT_MAX );
 		$clean['heading']    = self::plain_text( isset( $input['heading'] ) ? $input['heading'] : '', self::TEXT_MAX );
 
-		$message = isset( $input['message'] ) && is_string( $input['message'] ) ? $input['message'] : '';
-		$message = is_callable( $html_filter ) ? (string) call_user_func( $html_filter, $message ) : strip_tags( $message ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Framework-free fallback; WordPress passes wp_kses_post.
+		$message          = isset( $input['message'] ) && is_string( $input['message'] ) ? $input['message'] : '';
+		$message          = is_callable( $html_filter ) ? (string) call_user_func( $html_filter, $message ) : strip_tags( $message ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Framework-free fallback; WordPress passes wp_kses_post.
 		$clean['message'] = trim( self::truncate( $message, self::MESSAGE_MAX ) );
 
 		foreach ( array( 'background_color', 'text_color', 'accent_color' ) as $key ) {

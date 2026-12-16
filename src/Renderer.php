@@ -104,8 +104,8 @@ final class Renderer {
 			'medium',
 			false,
 			array(
-				'class'    => 'wpmml-logo',
-				'alt'      => get_bloginfo( 'name' ),
+				'class'   => 'wpmml-logo',
+				'alt'     => get_bloginfo( 'name' ),
 				'loading' => 'eager',
 			)
 		);

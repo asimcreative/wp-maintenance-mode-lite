@@ -412,8 +412,8 @@ final class SettingsPage {
 		wp_safe_redirect(
 			add_query_arg(
 				array(
-					'page'          => self::SLUG,
-					'wpmml_notice'  => 'key-regenerated',
+					'page'         => self::SLUG,
+					'wpmml_notice' => 'key-regenerated',
 				),
 				admin_url( 'options-general.php' )
 			)

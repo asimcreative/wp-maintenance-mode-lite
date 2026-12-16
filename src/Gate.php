@@ -253,7 +253,8 @@ final class Gate {
 	 */
 	private function serve( $preview = false ) {
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-			define( 'DONOTCACHEPAGE', true ); // Respected by most page-cache plugins.
+			// Shared constant understood by most page-cache plugins, so it cannot carry our prefix.
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
 		}
 
 		nocache_headers();
