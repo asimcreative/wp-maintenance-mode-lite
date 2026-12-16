@@ -1,0 +1,71 @@
+=== WP Maintenance Mode Lite ===
+Contributors: asimcreative
+Tags: maintenance mode, coming soon, under construction, 503, maintenance
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Lightweight maintenance and coming-soon mode: 503 with Retry-After, secret bypass link, capability bypass and a custom page with no external assets.
+
+== Description ==
+
+WP Maintenance Mode Lite closes your site to visitors with a clean, customisable page while you and your team keep working on the real site. It sends the HTTP status search engines expect, never blocks the login page, dashboard or REST API, and loads nothing from third parties.
+
+= Features =
+
+* **Maintenance mode** sends 503 Service Unavailable with a Retry-After header. **Coming soon mode** sends 200 OK with noindex.
+* **Retry-After** uses the time left on the countdown, or a value you choose.
+* **Bypass by capability**: administrators, editors, authors, contributors or any logged-in user.
+* **Secret bypass link** for clients and testers, with a signed cookie that lasts as long as you choose. Regenerate it to revoke access.
+* **Always open**: wp-login.php, wp-admin, admin-ajax.php, REST API, WP-Cron, robots.txt, plus your own paths with * wildcards.
+* **Custom page**: title, heading, message, logo, colours and a live countdown.
+* **No external assets**: inline CSS and JavaScript, system fonts, your own logo.
+* **End automatically** when the countdown reaches zero.
+* **Admin bar indicator** while the site is closed, and an administrator preview.
+* **Cache aware**: no-cache headers and DONOTCACHEPAGE.
+* **Theme override** with a wpmml-page.php template.
+
+= For developers =
+
+Hooks: `wpmml_settings`, `wpmml_is_active`, `wpmml_can_bypass`, `wpmml_page_data`, `wpmml_template_file`, `wpmml_before_page`. See the README on GitHub for examples.
+
+= Privacy =
+
+No external requests, no tracking, no telemetry. The bypass cookie is a functional cookie containing a signature, not personal data.
+
+== Installation ==
+
+1. Upload the `wp-maintenance-mode-lite` folder to `/wp-content/plugins/`, or install the zip via Plugins > Add New > Upload Plugin.
+2. Activate the plugin. Nothing changes for visitors until you enable the mode.
+3. Go to Settings > Maintenance Mode, design the page, preview it, then enable maintenance mode.
+
+== Frequently Asked Questions ==
+
+= Will maintenance mode hurt my SEO? =
+
+Short maintenance windows with 503 and Retry-After are the recommended approach. For a site that has not launched, use coming soon mode.
+
+= Can I still log in? =
+
+Yes. The login page and dashboard are never blocked.
+
+= Visitors still see the old site. =
+
+A page cache or CDN served an old copy. Purge it after switching the mode on or off.
+
+= How do I revoke a bypass link? =
+
+Click Regenerate link on the settings screen. All cookies issued for the old link stop working.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.

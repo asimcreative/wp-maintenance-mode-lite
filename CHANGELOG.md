@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- Maintenance mode with `503 Service Unavailable` and `Retry-After`, and coming-soon mode with `200 OK` and `noindex`.
+- Retry-After based on the countdown when one is set, otherwise a configurable value.
+- Bypass for logged-in users with a chosen capability.
+- Secret bypass link that sets an HMAC-signed, HttpOnly, SameSite=Lax cookie and redirects to the clean URL; regenerating the link revokes all cookies.
+- Never blocks wp-login.php, wp-admin, admin-ajax.php, the REST API, WP-Cron, WP-CLI, robots.txt or the favicon; custom always-open paths with `*` wildcards.
+- Customisable page: browser title, heading, message, logo, colours and a live countdown, with no external assets.
+- Optional automatic end when the countdown reaches zero.
+- Admin bar indicator with a preview link, and an administrator preview at `?wpmml_preview=1`.
+- No-cache headers and `DONOTCACHEPAGE` for page-cache plugins.
+- Theme override through `wpmml-page.php`.
+- Filters and actions: `wpmml_settings`, `wpmml_is_active`, `wpmml_can_bypass`, `wpmml_page_data`, `wpmml_template_file`, `wpmml_before_page`.
+- Uninstall cleanup for single sites and multisite.
+- PHPUnit tests for the settings sanitizer, bypass key and cookie, request and schedule rules, and uninstall.
+
+[1.0.0]: https://github.com/asimcreative/wp-maintenance-mode-lite/releases/tag/v1.0.0
