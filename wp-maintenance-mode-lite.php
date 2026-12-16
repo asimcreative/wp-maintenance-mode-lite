@@ -44,4 +44,5 @@ spl_autoload_register(
 	}
 );
 
+register_activation_hook( __FILE__, array( \AsimSaleem\MaintenanceModeLite\Plugin::class, 'activate' ) );
 add_action( 'plugins_loaded', array( \AsimSaleem\MaintenanceModeLite\Plugin::class, 'boot' ) );

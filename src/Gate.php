@@ -41,7 +41,81 @@ final class Gate {
 	 * @return void
 	 */
 	public function register() {
+		add_action( 'template_redirect', array( $this, 'maybe_handle_bypass_link' ), 0 );
 		add_action( 'template_redirect', array( $this, 'maybe_block' ), 1 );
+	}
+
+	/**
+	 * The secret bypass key, created on first use.
+	 *
+	 * @return string
+	 */
+	public static function bypass_key() {
+		$key = get_option( Bypass::KEY_OPTION, '' );
+		if ( ! Bypass::is_valid_key( $key ) ) {
+			$key = Bypass::generate_key();
+			update_option( Bypass::KEY_OPTION, $key, false );
+		}
+		return $key;
+	}
+
+	/**
+	 * The shareable bypass URL.
+	 *
+	 * @return string
+	 */
+	public static function bypass_url() {
+		return add_query_arg( Bypass::QUERY_ARG, self::bypass_key(), home_url( '/' ) );
+	}
+
+	/**
+	 * Visiting the secret link sets the bypass cookie and redirects to the
+	 * same URL without the key, so it does not linger in the address bar,
+	 * browser history or analytics.
+	 *
+	 * @return void
+	 */
+	public function maybe_handle_bypass_link() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The secret key is the credential; nothing is changed on the site.
+		if ( ! isset( $_GET[ Bypass::QUERY_ARG ] ) || ! self::is_active( $this->settings ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- See above.
+		$given = sanitize_text_field( wp_unslash( $_GET[ Bypass::QUERY_ARG ] ) );
+		if ( ! Bypass::matches_key( $given, self::bypass_key() ) ) {
+			return; // Wrong key: the visitor simply sees the maintenance page.
+		}
+
+		setcookie(
+			Bypass::COOKIE,
+			Bypass::cookie_value( self::bypass_key(), wp_salt( 'auth' ) ),
+			array(
+				'expires'  => time() + (int) $this->settings['bypass_days'] * DAY_IN_SECONDS,
+				'path'     => COOKIEPATH ? COOKIEPATH : '/',
+				'domain'   => COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
+				'secure'   => is_ssl(),
+				'httponly' => true,
+				'samesite' => 'Lax',
+			)
+		);
+
+		nocache_headers();
+		wp_safe_redirect( remove_query_arg( Bypass::QUERY_ARG ) );
+		exit;
+	}
+
+	/**
+	 * Whether the visitor holds a valid bypass cookie.
+	 *
+	 * @return bool
+	 */
+	private function has_bypass_cookie() {
+		if ( empty( $_COOKIE[ Bypass::COOKIE ] ) ) {
+			return false;
+		}
+		$cookie = sanitize_text_field( wp_unslash( $_COOKIE[ Bypass::COOKIE ] ) );
+		return Bypass::verify_cookie( $cookie, self::bypass_key(), wp_salt( 'auth' ) );
 	}
 
 	/**
@@ -110,7 +184,8 @@ final class Gate {
 	 * @return bool
 	 */
 	public function can_bypass() {
-		$can = is_user_logged_in() && current_user_can( $this->settings['bypass_capability'] );
+		$can = ( is_user_logged_in() && current_user_can( $this->settings['bypass_capability'] ) )
+			|| $this->has_bypass_cookie();
 
 		/**
 		 * Filter whether the current visitor bypasses maintenance mode.

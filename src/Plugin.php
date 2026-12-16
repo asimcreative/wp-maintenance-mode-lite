@@ -59,6 +59,16 @@ final class Plugin {
 	}
 
 	/**
+	 * Activation: make sure a bypass key exists. Maintenance mode itself stays
+	 * off until it is switched on in the settings.
+	 *
+	 * @return void
+	 */
+	public static function activate() {
+		Gate::bypass_key();
+	}
+
+	/**
 	 * Load translations.
 	 *
 	 * @return void
