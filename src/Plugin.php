@@ -39,6 +39,7 @@ final class Plugin {
 		$settings = self::settings();
 
 		( new Gate( $settings ) )->register();
+		( new AdminBar( $settings ) )->register();
 
 		if ( is_admin() ) {
 			( new SettingsPage() )->register();
