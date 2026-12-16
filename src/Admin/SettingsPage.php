@@ -434,7 +434,12 @@ final class SettingsPage {
 		$settings = Plugin::settings();
 
 		echo '<div class="wrap">';
-		printf( '<h1>%s</h1>', esc_html__( 'Maintenance Mode Lite', 'wp-maintenance-mode-lite' ) );
+		printf(
+			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action" target="_blank" rel="noopener">%s</a><hr class="wp-header-end">',
+			esc_html__( 'Maintenance Mode Lite', 'wp-maintenance-mode-lite' ),
+			esc_url( Gate::preview_url() ),
+			esc_html__( 'Preview page', 'wp-maintenance-mode-lite' )
+		);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only flag set by our own redirect.
 		if ( isset( $_GET['wpmml_notice'] ) && 'key-regenerated' === sanitize_key( wp_unslash( $_GET['wpmml_notice'] ) ) ) {

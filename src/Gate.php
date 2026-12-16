@@ -202,6 +202,11 @@ final class Gate {
 	 * @return void
 	 */
 	public function maybe_block() {
+		if ( $this->is_preview() ) {
+			$this->serve( true );
+			exit;
+		}
+
 		if ( ! self::is_active( $this->settings ) ) {
 			return;
 		}
@@ -217,22 +222,43 @@ final class Gate {
 	}
 
 	/**
+	 * Preview URL for administrators: shows the page even while maintenance
+	 * mode is off, with a 200 status and noindex.
+	 *
+	 * @return string
+	 */
+	public static function preview_url() {
+		return add_query_arg( 'wpmml_preview', '1', home_url( '/' ) );
+	}
+
+	/**
+	 * Whether this request is an administrator previewing the page.
+	 *
+	 * @return bool
+	 */
+	private function is_preview() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only preview, guarded by a capability check.
+		return isset( $_GET['wpmml_preview'] ) && is_user_logged_in() && current_user_can( 'manage_options' );
+	}
+
+	/**
 	 * Send headers and the page.
 	 *
 	 * Maintenance: 503 + Retry-After, which tells search engines the outage
 	 * is temporary so rankings are kept. Coming soon: 200 + noindex, for a
 	 * site that is not public yet.
 	 *
+	 * @param bool $preview Administrator preview: always 200 + noindex.
 	 * @return void
 	 */
-	private function serve() {
+	private function serve( $preview = false ) {
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
 			define( 'DONOTCACHEPAGE', true ); // Respected by most page-cache plugins.
 		}
 
 		nocache_headers();
 
-		if ( 'maintenance' === $this->settings['mode'] ) {
+		if ( 'maintenance' === $this->settings['mode'] && ! $preview ) {
 			status_header( 503 );
 			$retry = Rules::retry_after( self::countdown_timestamp( $this->settings ), time(), (int) $this->settings['retry_after'] );
 			header( 'Retry-After: ' . $retry );

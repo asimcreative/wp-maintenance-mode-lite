@@ -83,6 +83,18 @@ final class AdminBar {
 				),
 			)
 		);
+
+		if ( current_user_can( 'manage_options' ) ) {
+			$admin_bar->add_node(
+				array(
+					'parent' => 'wpmml',
+					'id'     => 'wpmml-preview',
+					'title'  => esc_html__( 'Preview what visitors see', 'wp-maintenance-mode-lite' ),
+					'href'   => Gate::preview_url(),
+					'meta'   => array( 'target' => '_blank' ),
+				)
+			);
+		}
 	}
 
 	/**
