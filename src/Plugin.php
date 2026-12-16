@@ -7,6 +7,8 @@
 
 namespace AsimSaleem\MaintenanceModeLite;
 
+use AsimSaleem\MaintenanceModeLite\Admin\SettingsPage;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -37,6 +39,11 @@ final class Plugin {
 		$settings = self::settings();
 
 		( new Gate( $settings ) )->register();
+
+		if ( is_admin() ) {
+			( new SettingsPage() )->register();
+			add_filter( 'plugin_action_links_' . plugin_basename( WPMML_FILE ), array( __CLASS__, 'action_links' ) );
+		}
 	}
 
 	/**
@@ -75,5 +82,23 @@ final class Plugin {
 	 */
 	public static function load_textdomain() {
 		load_plugin_textdomain( 'wp-maintenance-mode-lite', false, dirname( plugin_basename( WPMML_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Add a "Settings" link on the Plugins screen.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public static function action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'options-general.php?page=' . SettingsPage::SLUG ) ),
+				esc_html__( 'Settings', 'wp-maintenance-mode-lite' )
+			)
+		);
+		return $links;
 	}
 }
