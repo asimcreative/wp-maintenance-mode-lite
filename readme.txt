@@ -44,21 +44,33 @@ No external requests, no tracking, no telemetry. The bypass cookie is a function
 
 == Frequently Asked Questions ==
 
+= Is WP Maintenance Mode Lite free? =
+
+Yes. It is free, open-source software licensed GPL-2.0-or-later.
+
 = Will maintenance mode hurt my SEO? =
 
-Short maintenance windows with 503 and Retry-After are the recommended approach. For a site that has not launched, use coming soon mode.
+Short maintenance windows with 503 + Retry-After are what search engines recommend. Do not leave a live site on 503 for days; for a site that has not launched, use coming-soon mode (200 + noindex) instead.
 
-= Can I still log in? =
+= Can I still log in while maintenance mode is on? =
 
-Yes. The login page and dashboard are never blocked.
+Yes. /wp-login.php and /wp-admin/ are never blocked. After logging in with a bypassing role you see the real site.
 
-= Visitors still see the old site. =
+= Does the REST API stay open? =
 
-A page cache or CDN served an old copy. Purge it after switching the mode on or off.
+Yes, so the block editor, WooCommerce, the mobile apps and webhooks keep working. Content that is public through the REST API stays public. If that matters, restrict the REST API separately.
 
-= How do I revoke a bypass link? =
+= Why does a visitor still see the old site? =
 
-Click Regenerate link on the settings screen. All cookies issued for the old link stop working.
+A page cache, CDN or the browser cache served a copy made before you enabled the mode. Purge the cache. The plugin sends no-cache headers and DONOTCACHEPAGE, but cannot clear caches that already exist.
+
+= How do I revoke access for someone who has the bypass link? =
+
+Click Regenerate link. Every cookie signed for the old key stops working immediately.
+
+= Does the plugin make external requests or collect data? =
+
+No. The page uses only inline CSS and JavaScript and your own logo. No tracking, no telemetry.
 
 == Changelog ==
 

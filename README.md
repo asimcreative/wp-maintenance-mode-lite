@@ -1,8 +1,14 @@
-# WP Maintenance Mode Lite
+# WP Maintenance Mode Lite: WordPress maintenance mode and coming soon page with a proper 503
 
-A small, search-engine-friendly maintenance and coming-soon mode for WordPress. Visitors get a clean page with a proper `503 Service Unavailable` and `Retry-After` header; you, your team and anyone with the secret link keep seeing the real site.
+WP Maintenance Mode Lite is a free, open-source WordPress plugin for site owners and developers that puts a site into maintenance or coming-soon mode with a clean page, a proper `503 Service Unavailable` and `Retry-After` header, and a secret bypass link. You, your team and anyone with the link keep seeing the real site. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+```bash
+cd wp-content/plugins && git clone https://github.com/asimcreative/wp-maintenance-mode-lite.git
+```
 
 [![CI](https://github.com/asimcreative/wp-maintenance-mode-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-maintenance-mode-lite/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
+
+![The maintenance page shown to visitors by WP Maintenance Mode Lite: site logo, "We will be back soon" heading, message, live countdown and expected back time](docs/screenshot.png)
 
 Most maintenance plugins ship a page builder, a template marketplace, Google Fonts and a subscription form. Usually you need something much simpler: close the site for an hour, tell search engines it is temporary, let the client preview the work, and not forget to reopen it. This plugin does that and nothing more.
 
@@ -99,17 +105,33 @@ Create `wpmml-page.php` in your (child) theme. It receives `$wpmml`, an array wi
 
 ## FAQ
 
-**Will maintenance mode hurt my SEO?** Short maintenance windows with `503` + `Retry-After` are what search engines recommend. Do not leave a live site on 503 for days; for a site that has not launched, use coming-soon mode (200 + noindex) instead.
+### Is WP Maintenance Mode Lite free?
 
-**Can I still log in?** Yes. `/wp-login.php` and `/wp-admin/` are never blocked. After logging in with a bypassing role you see the real site.
+Yes. It is free, open-source software licensed GPL-2.0-or-later.
 
-**Does the REST API stay open?** Yes, so the block editor, WooCommerce, the mobile apps and webhooks keep working. Content that is public through the REST API stays public. If that matters, restrict the REST API separately.
+### Will maintenance mode hurt my SEO?
 
-**A visitor still sees the old site.** A page cache, CDN or the browser cache served a copy made before you enabled the mode. Purge the cache. The plugin sends no-cache headers and `DONOTCACHEPAGE`, but cannot clear caches that already exist.
+Short maintenance windows with `503` + `Retry-After` are what search engines recommend. Do not leave a live site on 503 for days; for a site that has not launched, use coming-soon mode (200 + noindex) instead.
 
-**How do I revoke access for someone who has the bypass link?** Click **Regenerate link**. Every cookie signed for the old key stops working immediately.
+### Can I still log in while maintenance mode is on?
 
-**Does the plugin make external requests or collect data?** No. The page uses only inline CSS and JavaScript and your own logo. No tracking, no telemetry.
+Yes. `/wp-login.php` and `/wp-admin/` are never blocked. After logging in with a bypassing role you see the real site.
+
+### Does the REST API stay open?
+
+Yes, so the block editor, WooCommerce, the mobile apps and webhooks keep working. Content that is public through the REST API stays public. If that matters, restrict the REST API separately.
+
+### Why does a visitor still see the old site?
+
+A page cache, CDN or the browser cache served a copy made before you enabled the mode. Purge the cache. The plugin sends no-cache headers and `DONOTCACHEPAGE`, but cannot clear caches that already exist.
+
+### How do I revoke access for someone who has the bypass link?
+
+Click **Regenerate link**. Every cookie signed for the old key stops working immediately.
+
+### Does the plugin make external requests or collect data?
+
+No. The page uses only inline CSS and JavaScript and your own logo. No tracking, no telemetry.
 
 ## Development
 
@@ -131,4 +153,4 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ---
 
-Developed by [Asim Saleem](https://www.asimsaleem.dev).
+Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
