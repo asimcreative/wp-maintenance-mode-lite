@@ -2,10 +2,10 @@
 
 A small, search-engine-friendly maintenance and coming-soon mode for WordPress. Visitors get a clean page with a proper `503 Service Unavailable` and `Retry-After` header; you, your team and anyone with the secret link keep seeing the real site.
 
+[![CI](https://github.com/asimcreative/wp-maintenance-mode-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wp-maintenance-mode-lite/actions/workflows/ci.yml)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
 [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
-[![Tests: PHPUnit](https://img.shields.io/badge/tests-PHPUnit-informational.svg)](tests/Unit)
 
 Most maintenance plugins ship a page builder, a template marketplace, Google Fonts and a subscription form. Usually you need something much simpler: close the site for an hour, tell search engines it is temporary, let the client preview the work, and not forget to reopen it. This plugin does that and nothing more.
 
