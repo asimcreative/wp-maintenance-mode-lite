@@ -89,6 +89,10 @@ final class Rules {
 	 * "/landing/*" matches "/landing/" and anything below it. Without "*",
 	 * the path must match exactly (a trailing slash is ignored).
 	 *
+	 * Patterns are percent-decoded before matching, because relative_path()
+	 * decodes the request path: a URL pasted from the browser, such as a
+	 * page with an Urdu or accented slug, is saved as "/%d8%b1.../".
+	 *
 	 * @param string   $path     Relative path from relative_path().
 	 * @param string[] $patterns Patterns from Settings::sanitize_paths().
 	 * @return bool
@@ -96,6 +100,7 @@ final class Rules {
 	public static function path_is_excluded( $path, array $patterns ) {
 		$path = rtrim( $path, '/' );
 		foreach ( $patterns as $pattern ) {
+			$pattern = strtolower( rawurldecode( (string) $pattern ) );
 			if ( '*' === substr( $pattern, -1 ) ) {
 				$prefix = rtrim( substr( $pattern, 0, -1 ), '/' );
 				if ( $path === $prefix || 0 === strpos( $path . '/', $prefix . '/' ) ) {

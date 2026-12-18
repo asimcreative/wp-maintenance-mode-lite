@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Always-open paths with non-ASCII characters never matched. A URL pasted from the browser (for example a page with an Urdu or accented slug) is saved percent-encoded, such as `/%d8%b1%d8%a7%d8%a8%d8%b7%db%81/`, while the request path is decoded before matching, so the page stayed behind maintenance mode. Patterns are now decoded before they are compared.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
