@@ -7,6 +7,7 @@
 
 namespace AsimSaleem\MaintenanceModeLite\Tests\Unit;
 
+use AsimSaleem\MaintenanceModeLite\Rules;
 use AsimSaleem\MaintenanceModeLite\Settings;
 use PHPUnit\Framework\TestCase;
 
@@ -121,6 +122,19 @@ final class SettingsTest extends TestCase {
 			array( '/webhook/stripe', '/landing/*', '/shop/thanks/', '/badpathscript' ),
 			$paths
 		);
+	}
+
+	public function test_excluded_paths_keep_letters_outside_ascii() {
+		$paths = Settings::sanitize_paths( "/café-menu/\nhttps://example.com/رابطہ/\n/über/*" );
+		$this->assertSame(
+			array( '/caf%c3%a9-menu/', '/%d8%b1%d8%a7%d8%a8%d8%b7%db%81/', '/%c3%bcber/*' ),
+			$paths
+		);
+		$this->assertSame( $paths, Settings::sanitize_paths( $paths ) );
+
+		$this->assertTrue( Rules::path_is_excluded( Rules::relative_path( '/caf%C3%A9-menu/', '/' ), $paths ) );
+		$this->assertTrue( Rules::path_is_excluded( Rules::relative_path( '/%D8%B1%D8%A7%D8%A8%D8%B7%DB%81/', '/' ), $paths ) );
+		$this->assertFalse( Rules::path_is_excluded( '/caf-menu/', $paths ) );
 	}
 
 	public function test_excluded_paths_accepts_a_list_and_caps_the_count() {

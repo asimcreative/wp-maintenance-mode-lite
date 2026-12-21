@@ -202,7 +202,16 @@ final class Settings {
 			if ( ! is_string( $line ) ) {
 				continue;
 			}
-			$line = strtolower( trim( $line ) );
+			// Percent-encode letters outside ASCII ("/café/") the way a browser
+			// does; the filter below would drop them and open another path.
+			$line = preg_replace_callback(
+				'/[^\x00-\x7F]+/',
+				static function ( $letters ) {
+					return rawurlencode( $letters[0] );
+				},
+				trim( $line )
+			);
+			$line = strtolower( $line );
 			// Allow full URLs pasted from the browser; keep only the path.
 			if ( preg_match( '#^https?://#', $line ) ) {
 				$line = (string) parse_url( $line, PHP_URL_PATH ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- Framework-free class.
