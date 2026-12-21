@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
+- The countdown used the visitor's own clock. On a device whose clock runs ahead it showed too little time, and once it reached zero early the page reloaded itself every 5 seconds until the real end. It now counts from the time left on the server.
 - Always-open paths typed with letters outside ASCII lost those letters when saved: `/café-menu/` became `/caf-menu/` and an Urdu path disappeared from the list. They are now stored percent-encoded, as in the browser's address, and match the page.
 - Always-open paths with non-ASCII characters never matched. A URL pasted from the browser (for example a page with an Urdu or accented slug) is saved percent-encoded, such as `/%d8%b1%d8%a7%d8%a8%d8%b7%db%81/`, while the request path is decoded before matching, so the page stayed behind maintenance mode. Patterns are now decoded before they are compared.
 

@@ -224,7 +224,10 @@ h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.1
 	 * Countdown markup and its inline script.
 	 *
 	 * The server renders the starting values, so the countdown is correct
-	 * without JavaScript; the script only keeps it ticking.
+	 * without JavaScript; the script only keeps it ticking. It counts from
+	 * the seconds left on the server, not from the visitor's clock: a clock
+	 * that runs ahead would show the wrong time and reload the page in a loop
+	 * once it passed the end.
 	 *
 	 * @param int $end Countdown end timestamp.
 	 * @return void
@@ -238,7 +241,7 @@ h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.1
 			'seconds' => array( $left % 60, __( 'Seconds', 'wp-maintenance-mode-lite' ) ),
 		);
 
-		printf( '<ul class="wpmml-countdown" data-end="%d" aria-hidden="true">', (int) $end );
+		printf( '<ul class="wpmml-countdown" data-left="%d" aria-hidden="true">', (int) $left );
 		foreach ( $parts as $unit => $part ) {
 			printf(
 				'<li><strong data-unit="%1$s">%2$s</strong><span>%3$s</span></li>',
@@ -264,7 +267,7 @@ h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.1
 (function () {
 	var list = document.querySelector('.wpmml-countdown');
 	if (!list) { return; }
-	var end = parseInt(list.getAttribute('data-end'), 10) * 1000;
+	var end = Date.now() + parseInt(list.getAttribute('data-left'), 10) * 1000;
 	var cells = {};
 	['days', 'hours', 'minutes', 'seconds'].forEach(function (u) { cells[u] = list.querySelector('[data-unit="' + u + '"]'); });
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
