@@ -3,7 +3,7 @@
  * Plugin Name:       WP Maintenance Mode Lite
  * Plugin URI:        https://github.com/asimcreative/wp-maintenance-mode-lite
  * Description:       Lightweight maintenance and coming-soon mode: 503 status with Retry-After for visitors, bypass by capability or secret link, a customisable page with logo, colours and countdown, and no external assets.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Muhammad Asim Saleem
@@ -22,7 +22,7 @@ if ( defined( 'WPMML_VERSION' ) ) {
 	return;
 }
 
-define( 'WPMML_VERSION', '1.0.0' );
+define( 'WPMML_VERSION', '1.0.1' );
 define( 'WPMML_FILE', __FILE__ );
 define( 'WPMML_DIR', __DIR__ . '/' );
 
