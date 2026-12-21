@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.0.1] - 2026-12-21
 
 ### Fixed
 
@@ -28,4 +28,5 @@ All notable changes to this project are documented in this file. The format is b
 - Uninstall cleanup for single sites and multisite.
 - PHPUnit tests for the settings sanitizer, bypass key and cookie, request and schedule rules, and uninstall.
 
+[1.0.1]: https://github.com/asimcreative/wp-maintenance-mode-lite/releases/tag/v1.0.1
 [1.0.0]: https://github.com/asimcreative/wp-maintenance-mode-lite/releases/tag/v1.0.0
